@@ -1,0 +1,31 @@
+nano .gitignore
+```
+
+**Paste this:**
+```
+# Large datasets - don't push original images
+HAM10000_images_part_1/
+HAM10000_images_part_2/
+selected_images/
+annotation_dataset/
+label_studio_export/
+yolo_dataset/images/
+
+# Large model files
+*.pt
+trained_model/weights/
+
+# Large CSV files
+hmnist_*.csv
+HAM10000_metadata.csv
+
+# Archives
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db

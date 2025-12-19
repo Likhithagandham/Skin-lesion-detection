@@ -1,0 +1,14 @@
+# Dataset paths
+train: ./yolo_dataset/images/train
+val: ./yolo_dataset/images/val
+test: ./yolo_dataset/images/test
+
+# Number of classes
+nc: 4
+
+# Class names
+names:
+  0: mel
+  1: nv
+  2: bcc
+  3: bkl
