@@ -1,6 +1,7 @@
 # 🔬 Skin Lesion Detection with YOLO + OpenCV
 
 An AI-powered skin lesion detection system combining **YOLOv8 object detection** with **OpenCV-based ABCDE criteria analysis** for educational purposes.
+Application link : https://skin-lesion-detection.streamlit.app/
 
 ![Python](https://img.shields.io/badge/Python-3.8-blue)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-purple)
