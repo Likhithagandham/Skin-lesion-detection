@@ -3,7 +3,7 @@ from ultralytics import YOLO
 import cv2
 import numpy as np
 from PIL import Image
-import tempfile
+import gdown
 import os
 
 # Page config
@@ -16,7 +16,17 @@ st.set_page_config(
 @st.cache_resource
 def load_model():
     """Load YOLO model (cached for performance)"""
-    return YOLO('trained_model/weights/best.pt')
+    model_path = 'best.pt'
+    
+    # Download model if not exists
+    if not os.path.exists(model_path):
+        st.info("📥 Downloading model (one-time, ~6MB)...")
+        file_id = "1gPsR0xNAijKLYPh6AU8vmz4m-GOOFRjJ"
+        url = f"https://drive.google.com/uc?id={file_id}"
+        gdown.download(url, model_path, quiet=False)
+        st.success("✅ Model downloaded!")
+    
+    return YOLO(model_path)
 
 def analyze_lesion_abcde(image, bbox):
     """Analyze lesion using ABCDE criteria"""
@@ -130,13 +140,21 @@ def main():
         - 🔵 BKL - Benign Keratosis
         """)
         
-        st.header("�� Model Performance")
+        st.header("📊 Model Performance")
         st.metric("mAP50", "69.8%")
         st.metric("Precision", "68.1%")
         st.metric("Recall", "72.2%")
         
+        st.header("⚠️ Known Limitations")
+        st.warning("""
+        - Trained on 400 images (small dataset)
+        - Best accuracy on dermoscopic images
+        - May confuse similar lesion types
+        - Educational demonstration only
+        """)
+        
         st.markdown("---")
-        st.warning("⚠️ **Educational Use Only**\n\nNot a diagnostic tool. Consult medical professionals.")
+        st.error("⚠️ **Educational Use Only**\n\nNot a diagnostic tool. Consult medical professionals.")
     
     # Main content
     col1, col2 = st.columns([1, 1])
